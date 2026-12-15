@@ -1,4 +1,6 @@
 # docs/
 
-Design notes, architecture diagrams, interface and event-framing decisions,
-and a log of what was learned along the way.
+| File | Contents |
+|------|----------|
+| `results.md` | Results writeup: data, model, architectures, verification, flow, comparison, sign-off, limitations |
+| `explore.png` | Muon multiplicity, pT and eta distributions from the data exploration |

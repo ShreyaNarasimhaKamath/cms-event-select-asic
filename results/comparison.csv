@@ -1,0 +1,5 @@
+design,clock_ns,clock_MHz,area_um2,throughput_Mev_s,area_per_Mev_s,energy_pJ_per_event,routing
+v0 single-stage,3.0,333,1030.0,99.6,10.35,5.4,detailed
+v1 pipelined,2.0,500,1179.0,149.3,7.9,6.7,detailed
+v2 event-parallel,2.7,370,1550.0,370.4,4.19,2.3,detailed
+4 lanes of v1,2.3,435,4922.0,519.4,9.48,6.3,global

@@ -3,10 +3,12 @@
 A streaming hardware block that selects collision events from CMS Open Data
 using muon pT, |eta|, charge and multiplicity cuts. Written in Verilog,
 verified against a Python reference model, and taken from RTL to GDSII
-with Yosys, OpenROAD (OpenLane) and the SKY130 PDK.
+with Yosys, OpenROAD, Magic, Netgen and the SKY130 PDK.
+
+Results and conclusions: [`docs/results.md`](docs/results.md).
 
 ## Goals
-- Compare several architectures (combinational, pipelined, serial, multi-lane)
+- Compare several architectures (single-stage, pipelined, event-parallel, multi-lane)
   on throughput, area, timing and estimated power.
 - Learn the open-source ASIC flow end to end.
 - Learn how trigger/DAQ-style data selection maps onto hardware.
@@ -18,11 +20,11 @@ with Yosys, OpenROAD (OpenLane) and the SKY130 PDK.
 - Output is a post-layout GDSII plus reports, not a fabricated chip.
 
 ## Status
-- [ ] Python reference model and data preprocessing
-- [ ] RTL v1 + testbench
-- [ ] OpenLane flow
-- [ ] Architecture comparison
-- [ ] Results writeup
+- [x] Python reference model and data preprocessing (validated on 100k real CMS events)
+- [x] RTL v1 + testbench (matches the golden model on 100k real events, with and without input gaps)
+- [x] RTL-to-GDSII flow (Yosys + OpenROAD + Magic, SKY130): v1 and v2 give DRC-clean, LVS-clean GDSII (`results/gds/`)
+- [x] Architecture comparison (v0, v1, v2, 4 lanes; see `results/`)
+- [x] Results writeup: [`docs/results.md`](docs/results.md)
 
 ## Repo layout
 | Folder     | Contents |
@@ -30,9 +32,9 @@ with Yosys, OpenROAD (OpenLane) and the SKY130 PDK.
 | `model/`   | Python reference model and data preprocessing |
 | `data/`    | Input data and stimulus files (large files are git-ignored) |
 | `rtl/`     | Verilog source for each architecture |
-| `tb/`      | Testbenches (cocotb / Verilog) |
-| `flow/`    | OpenLane configs, one per architecture |
-| `docs/`    | Notes, design decisions, diagrams |
+| `tb/`      | Self-checking Verilog testbenches (Verilator) |
+| `flow/`    | Scripts: synthesis, place and route, GDSII, DRC, LVS |
+| `docs/`    | Results writeup, data exploration plot |
 | `results/` | Summary reports and plots (area, timing, power, throughput) |
 
 ## Data

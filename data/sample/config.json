@@ -1,0 +1,15 @@
+{
+  "pt_step": 0.25,
+  "pt_bits": 12,
+  "eta_step": 0.01,
+  "eta_bits": 10,
+  "max_muons": 8,
+  "pt_min": 10.0,
+  "eta_max": 2.4,
+  "n_min": 2,
+  "opposite_charge": true,
+  "pt_min_code": 40,
+  "eta_cut_code": 240,
+  "n_events": 2009,
+  "n_words": 6509
+}

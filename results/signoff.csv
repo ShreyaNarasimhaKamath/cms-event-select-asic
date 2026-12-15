@@ -1,0 +1,3 @@
+design,clock_ns,gds,gds_kB,magic_drc_errors,drc_selftest_errors,lvs,lvs_selftest,devices,nets
+v1,2.5,results/gds/event_select_v1.gds,593,0,1,match,detected,113,142
+v2,3.0,results/gds/event_select_v2.gds,851,0,1,match,detected,171,340
